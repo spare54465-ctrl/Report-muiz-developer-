@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>report here</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    direction: rtl;
+}
+
+.box {
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    width:320px;
+    text-align:center;
+}
+
+input, textarea {
+    width:100%;
+    margin-top:10px;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button {
+    margin-top:15px;
+    padding:10px;
+    width:100%;
+    border:none;
+    border-radius:8px;
+    background:#667eea;
+    color:white;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>issue? report here</h2>
+
+    <input id="name" placeholder="whats your name">
+    <textarea id="issue" placeholder="enter report"></textarea>
+
+    <button onclick="sendData()">done</button>
+
+    <p id="msg"></p>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js"></script>
+
+<script>
+// 🔥 اپنا Firebase config enter here
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_DOMAIN",
+  databaseURL: "YOUR_DB_URL",
+  projectId: "YOUR_ID",
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+function sendData(){
+    let name = document.getElementById("name").value;
+    let issue = document.getElementById("issue").value;
+
+    if(name=="" || issue==""){
+        alert("enter all fields ");
+        return;
+    }
+
+    db.ref("reports").push({
+        name:name,
+        issue:issue
+    });
+
+    document.getElementById("msg").innerText = "✅ your report enter successfully";
+}
+</script>
+
+</body>
+      </html>
